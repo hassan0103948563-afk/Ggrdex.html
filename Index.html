@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYPHERON LEGENDARY</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0a0f0d;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* PAGES */
+.page{
+display:none;
+min-height:100vh;
+padding:15px;
+opacity:0;
+transform:translateY(15px);
+transition:0.4s ease;
+}
+
+.page.active{
+display:block;
+opacity:1;
+transform:translateY(0);
+}
+
+/* THEMES */
+#members{
+background:linear-gradient(120deg,#7a0000,#0b3d2e,#b3001b);
+background-size:300% 300%;
+animation:bgmove 12s infinite;
+}
+
+#recruit{
+background:linear-gradient(120deg,#ff4d6d,#b8ffcc,#ffe6e6);
+background-size:300% 300%;
+animation:bgmove 10s infinite;
+color:#111;
+}
+
+#pending{
+background:linear-gradient(120deg,#002b1f,#0f3d2e,#1b1b1b);
+background-size:300% 300%;
+animation:bgmove 14s infinite;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:18px;
+font-size:24px;
+color:#ffd700;
+border-bottom:2px solid #00ff88;
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+padding:10px;
+}
+
+nav button{
+padding:10px 14px;
+border:none;
+border-radius:12px;
+background:#0f3d2e;
+color:#ffd700;
+cursor:pointer;
+}
+
+/* INPUT */
+input{
+width:95%;
+padding:14px;
+margin:6px 0;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+/* CARD */
+.card{
+width:90%;
+max-width:420px;
+margin:10px auto;
+display:flex;
+gap:12px;
+padding:12px;
+border-radius:15px;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(8px);
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.card img{
+width:60px;
+height:60px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid red;
+}
+
+/* NAME */
+.name{
+font-size:18px;
+font-weight:bold;
+}
+
+/* CERTIF */
+.certified{
+color:#1da1f2;
+font-size:12px;
+margin-left:6px;
+}
+
+/* TIMER */
+.small{
+font-size:12px;
+color:#00ff88;
+}
+
+/* BUTTON */
+button.action{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#00c853,#ff3b3b);
+color:white;
+cursor:pointer;
+}
+
+/* ADMIN */
+#adminBtn{
+position:fixed;
+bottom:10px;
+right:10px;
+background:#0f3d2e;
+color:#ffd700;
+padding:10px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* PARTICLES */
+.particle{
+position:fixed;
+width:4px;
+height:4px;
+background:#00ff88;
+border-radius:50%;
+opacity:0.3;
+animation:float 10s infinite linear;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+</style>
+
+<!-- FIREBASE MODULAR -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
+import {
+getFirestore,
+collection,
+addDoc,
+onSnapshot,
+query,
+orderBy
+} from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyAORyJX3D55rblmqmzx-X4Bnf4IPgiQwXc",
+authDomain: "spam-b59e9.firebaseapp.com",
+projectId: "spam-b59e9",
+storageBucket: "spam-b59e9.appspot.com",
+messagingSenderId: "945613423224",
+appId: "1:945613423224:web:ee277214ae21b477d5238d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.db = db;
+window.addDoc = addDoc;
+window.collection = collection;
+window.onSnapshot = onSnapshot;
+window.query = query;
+window.orderBy = orderBy;
+</script>
+
+</head>
+
+<body>
+
+<header>•⸙𓍝 ZYPHERON LEGENDARY •⸙𓍝</header>
+
+<nav>
+<button onclick="show('members')">MEMBERS</button>
+<button onclick="show('recruit')">RECRUTEMENT</button>
+<button onclick="show('pending')">ATTENTE</button>
+</nav>
+
+<audio id="music" loop>
+<source src="https://drive.google.com/uc?export=download&id=1U8DuugRWmIkHPQh9kQQ7CdQK5hYH7rZe">
+</audio>
+
+<!-- MEMBERS -->
+<div id="members" class="page active"></div>
+
+<!-- RECRUIT -->
+<div id="recruit" class="page">
+
+<h3 align="center">RECRUTEMENT</h3>
+
+<input id="name" placeholder="Ton nom">
+<input type="file" id="photo">
+
+<h4>Serment</h4>
+<label><input type="checkbox" id="c1"> Respect</label><br>
+<label><input type="checkbox" id="c2"> Protection</label><br>
+<label><input type="checkbox" id="c3"> Fidélité</label><br>
+<label><input type="checkbox" id="c4"> Combat</label><br>
+<label><input type="checkbox" id="c5"> Jamais trahir</label><br><br>
+
+<button class="action" onclick="send()">CONFIRMER</button>
+
+</div>
+
+<!-- PENDING -->
+<div id="pending" class="page">
+<h3 align="center">ATTENTE</h3>
+<div id="pendingList"></div>
+</div>
+
+<div id="adminBtn" onclick="admin()">ADMIN</div>
+
+<script>
+
+function show(id){
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+p.style.display="none";
+});
+
+let page=document.getElementById(id);
+page.style.display="block";
+setTimeout(()=>page.classList.add("active"),50);
+
+if(id==="members") renderMembers();
+if(id==="pending") renderPending();
+}
+
+/* SEND */
+async function send(){
+
+let name=document.getElementById("name").value.trim();
+let file=document.getElementById("photo").files[0];
+
+if(!name || !file) return alert("Remplis tout");
+
+if(!(c1.checked&&c2.checked&&c3.checked&&c4.checked&&c5.checked))
+return alert("Serment obligatoire");
+
+let reader=new FileReader();
+
+reader.onload=async e=>{
+
+await addDoc(collection(db,"members"),{
+name:name,
+photo:e.target.result,
+time:Date.now()
+});
+
+show("members");
+};
+
+reader.readAsDataURL(file);
+}
+
+/* ADMIN SIMPLE */
+function admin(){
+let pass=prompt("Code admin ?");
+if(pass!="123vise") return alert("Refusé");
+show("pending");
+}
+
+/* TIME */
+function getTime(ms){
+let s=Math.floor(ms/1000)%60;
+let m=Math.floor(ms/60000)%60;
+let h=Math.floor(ms/3600000)%24;
+let d=Math.floor(ms/86400000);
+return `${d}j ${h}h ${m}m ${s}s`;
+}
+
+/* MEMBERS REALTIME */
+function renderMembers(){
+
+let box=document.getElementById("members");
+
+const q=query(collection(db,"members"),orderBy("time","desc"));
+
+onSnapshot(q,(snap)=>{
+
+box.innerHTML="<h3 align='center'>MEMBRES</h3>";
+
+snap.forEach(doc=>{
+
+let m=doc.data();
+
+box.innerHTML+=`
+<div class="card">
+<img src="${m.photo}">
+<div>
+<div class="name">
+${m.name}
+${m.name.toLowerCase()=="mr devis prime"
+?'<span class="certified">CERTIFIÉ</span>'
+:''
+}
+</div>
+<div class="small">${getTime(Date.now()-m.time)}</div>
+</div>
+</div>`;
+});
+
+});
+
+}
+
+/* PENDING (local simple) */
+function renderPending(){
+document.getElementById("pendingList").innerHTML="<p>Admin panel simple (upgrade possible Firebase)</p>";
+}
+
+renderMembers();
+
+</script>
+
+</body>
+  </html>
